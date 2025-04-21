@@ -6,4 +6,4 @@ Note: Gradle or Maven dependency options are not available right now!
 
 # Documentation
 
-When you've successfully downloaded and configured BI4L in your classpath please refer to the usage guide for examples.
+When you've successfully downloaded and configured BI4L in your classpath please refer to the [usage guide](https://github.com/zeynalovva/application-updater/wiki/usage_guide) for examples.
