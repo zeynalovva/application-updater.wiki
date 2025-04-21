@@ -1,6 +1,6 @@
 # Installation
 
-You can download the library only via GitHub by clicking [here](https://github.com/zeynalovva/application-updater/archive/refs/heads/master.zip)
+You can download the library only via GitHub by clicking [here](https://github.com/zeynalovva/application-updater/archive/refs/heads/master.zip) or
 
 ```
 https://github.com/zeynalovva/application-updater.git
