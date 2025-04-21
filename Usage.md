@@ -29,7 +29,7 @@ Client SFTPClient = new Client(localPathField.getText(), fileNameField.getText()
 
 `portField`, `usernameField`, `passwordField` - the port, username, and the password for the SFTP connection.
 
-`ignoreItemList` - is a `Map` in which the path is stored as a key, and the type of the path, whether it is a directory or a file is kept as a value. Here is an example:
+`ignoreItemList` - is a `Map` in which the path is stored as a key, and the type of the path, whether it is a directory or a file is kept as a value which are going to be ignored in the process of updating. Here is an example:
 
 ```json
 "/home/zeynalovv/Desktop/BI4L/test.cpp": "F"
