@@ -2,4 +2,4 @@
 
 # Menu
 
-* Getting Started
+* [Getting Started](https://github.com/zeynalovva/application-updater/wiki/Getting_started)
