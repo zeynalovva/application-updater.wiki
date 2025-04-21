@@ -2,6 +2,10 @@
 
 You can download the library only via GitHub by clicking [here](https://github.com/zeynalovva/application-updater/archive/refs/heads/master.zip)
 
+```
+https://github.com/zeynalovva/application-updater.git
+```
+
 Note: Gradle or Maven dependency options are not available right now!
 
 # Documentation
