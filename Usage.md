@@ -21,7 +21,7 @@ Client SFTPClient = new Client(localPathField.getText(), fileNameField.getText()
 
 `localPathField` - is the path which the original and new version of the files are stored. `Client`- is going to scan the files and directories within the path.
 
-`fileNameField` - is the custom name of the checksum file. Files and folders in the `localPathField` are scanned to obtain the checksum of each file; thereby, we supply a new name for the data-containing file.
+`fileNameField` - is the custom name for the checksum file. Files and folders in the `localPathField` are scanned to obtain the checksum of each file; thereby, we supply a new name for the data-containing file.
 
 `remotePathField` - is the path in which the new release of the application is going to be stored in the server so that it can be downloaded. Note: The client uses the SFTP protocol to safely transfer the data to a server; make sure that SFTP is configured.
 
