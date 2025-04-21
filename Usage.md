@@ -5,3 +5,47 @@ This is the documentation for BI4L 1.0 and above.
 # Static Imports
 
 * `com.zeynalovv.BI4L.*`
+
+# Usage Examples
+
+## Initializing 
+
+As the library includes 2 seperate parts - the one which is used by the publisher(Client) and the one is used by the user - let's get started with
+
+### Client
+
+```java
+Client SFTPClient = new Client(localPathField.getText(), fileNameField.getText(), remotePathField.getText(),
+                    ipAddressField.getText(), portField.getText(), usernameField.getText(), passwordField.getText(), ignoreItemList);
+```
+
+`localPathField` - is the path which the original and new version of the files are stored. `Client`- is going to scan the files and directories within the path.
+
+`fileNameField` - is the custom name of the checksum file. Files and folders in the `localPathField` are scanned to obtain the checksum of each file; thereby, we supply a new name for the data-containing file.
+
+`remotePathField` - is the path in which the new release of the application is going to be stored in the server so that it can be downloaded. Note: The client uses the SFTP protocol to safely transfer the data to a server; make sure that SFTP is configured.
+
+`ipAddressField` - as it was explained in the previous text, the library uses the SFTP protocol, so the IP address is supplied to `Client`.
+
+`portField`, `usernameField`, `passwordField` - the port, username, and the password for the SFTP connection.
+
+`ignoreItemList` - is a `Map` in which the path is stored as a key, and the type of the path, whether it is a directory or a file is kept as a value. Here is an example:
+
+```json
+"/home/zeynalovv/Desktop/BI4L/test.cpp": "F"
+"/home/zeynalovv/Desktop/BI4L/src/": "D"
+```
+
+After it got initialized, the connection ought to be started
+
+```java
+SFTPClient.start();
+```
+
+Note: `start()` throws `IOException, NoSuchAlgorithmException, SftpException, JSchException`
+
+
+
+
+
+
