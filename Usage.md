@@ -44,8 +44,32 @@ SFTPClient.start();
 
 Note: `start()` throws `IOException, NoSuchAlgorithmException, SftpException, JSchException`
 
-### Explanation
+
+***
+
+![](https://github.com/zeynalovva/application-updater/blob/master/sources/client_class.svg)
+
+Once a new object has been initialized via the `Client` constructor, it will be in a usable state. However, let's have a look what happens under the hood.
+
+### Methods and attributes
 
 
+`start` - is a method which all processes occur in here.
 
+```java
+public void start() throws IOException, NoSuchAlgorithmException, SftpException, JSchException {
+    this.absoluteFile = this.scanPath(localPath).files();
+    this.relativeDir = relativize(this.scanPath(localPath).directories());
+
+    hashTable = new HashMap<>();
+
+    for(Path x : absoluteFile){
+        hashTable.put(hashOf(x), String.valueOf(localPath.relativize(x)));
+    }
+    parser();
+    upload();
+}
+```
+
+First our localPath, which stores the path of the new but unreleased version of the application on the developer's computer, gets scanned and their absolute versions are kept
 
