@@ -10,7 +10,7 @@ This is the documentation for BI4L 1.0 and above.
 
 ## Initializing 
 
-As the library includes 2 seperate parts - the one which is used by the publisher(Client) and the one is used by the user - let's get started with
+As the library includes 2 seperate parts - the one that is used by the publisher which we call it Client later on, and the one is used by the user - let's get started with
 
 ### Client
 
@@ -44,7 +44,7 @@ SFTPClient.start();
 
 Note: `start()` throws `IOException, NoSuchAlgorithmException, SftpException, JSchException`
 
-
+### Explanation
 
 
 
