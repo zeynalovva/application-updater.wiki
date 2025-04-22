@@ -71,5 +71,5 @@ public void start() throws IOException, NoSuchAlgorithmException, SftpException,
 }
 ```
 
-First our localPath, which stores the path of the new but unreleased version of the application on the developer's computer, gets scanned and their absolute versions are kept
+First our `localPath`, which stores the path of the new but unreleased version of the application on the developer's computer, gets scanned and their absolute versions are kept
 
