@@ -6,6 +6,11 @@ This is the documentation for BI4L 1.0 and above.
 
 * `com.zeynalovv.BI4L.*`
 
+# Dependecies
+
+* [Jackson Core](https://github.com/FasterXML/jackson-core)
+* [JSch](https://github.com/mwiede/jsch)
+
 # Usage Examples
 
 ## Initializing 
@@ -54,22 +59,27 @@ Once a new object has been initialized via the `Client` constructor, it will be 
 ### Methods and attributes
 
 
-`start` - is a method which all processes occur in here.
+`start` - is a method in which all processes occur. 
 
 ```java
-public void start() throws IOException, NoSuchAlgorithmException, SftpException, JSchException {
-    this.absoluteFile = this.scanPath(localPath).files();
-    this.relativeDir = relativize(this.scanPath(localPath).directories());
-
-    hashTable = new HashMap<>();
-
-    for(Path x : absoluteFile){
-        hashTable.put(hashOf(x), String.valueOf(localPath.relativize(x)));
-    }
-    parser();
-    upload();
-}
+public void start() throws IOException, NoSuchAlgorithmException, SftpException, JSchException {}
 ```
 
-First our `localPath`, which stores the path of the new but unreleased version of the application on the developer's computer, gets scanned and their absolute versions are kept
+First, we scan the `localPath`, which contains the path to the new, unreleased application version on the developer's computer. During this scan, the absolute paths of all files are recorded. Concurrently, all directories within `localPath` are scanned, but only their relative paths are obtained. This distinction is made because while we compute hash values (checksums) for files, this process is not applicable to directories.
+
+```java
+this.absoluteFile = this.scanPath(localPath).files();
+this.relativeDir = relativize(this.scanPath(localPath).directories());
+```
+Finally, the checksum for each file is calculated and stored in a `HashMap`, using the file's relative path as the value and the checksum as the key.
+```java
+hashTable = new HashMap<>();
+
+for(Path x : absoluteFile){
+    hashTable.put(hashOf(x), String.valueOf(localPath.relativize(x)));
+}
+```
+Subsequently, `parser()` is called.
+
+
 
