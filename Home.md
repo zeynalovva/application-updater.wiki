@@ -1,4 +1,4 @@
-![](https://github.com/zeynalovva/application-updater/blob/master/sources/logo.png)
+![](https://github.com/zeynalovva/application-updater/blob/master/resources/logo.png)
 
 # Menu
 
