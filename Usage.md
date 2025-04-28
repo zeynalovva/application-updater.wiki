@@ -183,3 +183,9 @@ public String URLEncoding(char[] filePath){}
 ```
 
 Encodes the path into percent encoding.
+
+
+### Uploader
+
+
+
