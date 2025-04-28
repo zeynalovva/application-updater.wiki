@@ -19,7 +19,7 @@ As the library includes 2 seperate parts - the one that is used by the publisher
 
 ### Client
 
-![](https://github.com/zeynalovva/application-updater/blob/master/sources/client_class.svg)
+![](https://github.com/zeynalovva/application-updater/blob/master/resources/client_class.svg)
 
 ### Constructor
 
