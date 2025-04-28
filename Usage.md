@@ -108,8 +108,78 @@ ObjectNode ignoreList = json.createObjectNode();
 
 *   **Final Output Generation** - Ultimately, the data from various nodes (including `translated`, `ignoreList`, `files`, and `folders`) are merged into a final `ObjectNode`. This merged node is then serialized and written to the checksum JSON file.
 
-#### Uploader
+#### Uploader (method)
 
 ```java
 Uploader uploader = new Uploader(ipAddress, port, username, password, remotePath);
+
+uploader.openConnection();
 ```
+
+Constructs the `Uploader` and initiates the connection.
+
+```java
+for(String i : relativeDir){
+    if(uploader.createFolder(i))
+        System.out.println("Created: " + i);
+}
+```
+
+Creates necesarry folders in the remote server's folder.
+
+
+```java
+for (Path i : absoluteFile) {
+     String filePath = String.valueOf(i);
+     String serverPath = String.valueOf(remotePath.resolve(localPath.relativize(i)));
+     System.out.println("Uploading: " + filePath + " - to - " + serverPath);
+     uploader.uploadFile(filePath, serverPath);
+}
+```
+
+Uploads all the files to the server.
+
+```java
+uploader.close();
+```
+
+#### Relativize
+
+```java
+public List<String> relativize(List<Path> absolutePath){}
+```
+
+Relativizes all the given paths and returns it as a `List`.
+
+#### Direcotries
+
+```java
+public List<Path> directories(){}
+```
+
+Filters only directories out of all paths and returns it as a `List`.
+
+#### Files
+
+```java
+public List<Path> files(){}
+```
+
+Filters only files out of all paths and returns it as a `List`.
+
+
+#### ScanPath
+
+```java
+public Client scanPath(Path path) throws IOException {}
+```
+
+Scans the path and returns it as `Client` so that it can be used in the method chaning.
+
+#### URLencoding
+
+```java
+public String URLEncoding(char[] filePath){}
+```
+
+Encodes the path into percent encoding.
