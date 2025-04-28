@@ -19,47 +19,48 @@ As the library includes 2 seperate parts - the one that is used by the publisher
 
 ### Client
 
+![](https://github.com/zeynalovva/application-updater/blob/master/sources/client_class.svg)
+
+### Constructor
+
 ```java
 Client SFTPClient = new Client(localPathField.getText(), fileNameField.getText(), remotePathField.getText(),
                     ipAddressField.getText(), portField.getText(), usernameField.getText(), passwordField.getText(), ignoreItemList);
 ```
 
-`localPathField` - is the path which the original and new version of the files are stored. `Client`- is going to scan the files and directories within the path.
+### Configuration Fields
 
-`fileNameField` - is the custom name for the checksum file. Files and folders in the `localPathField` are scanned to obtain the checksum of each file; thereby, we supply a new name for the data-containing file.
+*   `localPathField` - The local directory path that the `Client` will scan. This path contains the files and subdirectories representing the version of the application to be analyzed or potentially updated.
 
-`remotePathField` - is the path in which the new release of the application is going to be stored in the server so that it can be downloaded. Note: The client uses the SFTP protocol to safely transfer the data to a server; make sure that SFTP is configured.
+*   `fileNameField` - The desired filename for the generated checksum file. This file will store the calculated checksums and other metadata for all relevant files and directories found within the `localPathField`.
 
-`ipAddressField` - as it was explained in the previous text, the library uses the SFTP protocol, so the IP address is supplied to `Client`.
+*   `remotePathField` - The destination directory path on the remote server where the generated checksum file (and potentially other release artifacts) will be uploaded via SFTP. Client applications typically download update information from this location. _Note:_ The client library uses the SFTP protocol for secure file transfers. Ensure the target server is configured to accept SFTP connections on the specified port and credentials.
 
-`portField`, `usernameField`, `passwordField` - the port, username, and the password for the SFTP connection.
+*   `ipAddressField` - The IP address of the remote SFTP server to which the `Client` will connect to upload the update information.
 
-`ignoreItemList` - is a `Map` in which the path is stored as a key, and the type of the path, whether it is a directory or a file is kept as a value which are going to be ignored in the process of updating. Here is an example:
+*   `portField` - The port number the SFTP server is listening on (typically 22).
 
-```json
-"/home/zeynalovv/Desktop/BI4L/test.cpp": "F"
-"/home/zeynalovv/Desktop/BI4L/src/": "D"
-```
+*   `usernameField` -  The username for SFTP authentication.
 
-After it got initialized, the connection ought to be started
+*   `passwordField` - The password corresponding to the `usernameField` for SFTP authentication.
 
-```java
-SFTPClient.start();
-```
-
-Note: `start()` throws `IOException, NoSuchAlgorithmException, SftpException, JSchException`
-
-
+*   `ignoreItemList`
+    *   A `Map` used to specify files or directories that should be excluded from the scanning and checksum generation process.
+    *   **Key**: A `String` representing the relative path of the item to ignore (relative to `localPathField`). Use `/` as a path separator. For directories, ensure the path ends with `/`.
+    *   **Value**: A `String` indicating the type of the item: `"F"` for a file, `"D"` for a directory.
+    *   _Example:_ To ignore the file `test.cpp` inside the `BI4L` directory and the entire `src` directory within `BI4L`:
+        ```json
+        {
+          "BI4L/test.cpp": "F",
+          "BI4L/src/": "D"
+        }
+        ```
 ***
-
-![](https://github.com/zeynalovva/application-updater/blob/master/sources/client_class.svg)
-
-Once a new object has been initialized via the `Client` constructor, it will be in a usable state. However, let's have a look what happens under the hood.
 
 ### Methods and attributes
 
 
-`start` - is a method in which all processes occur. 
+`start()` - is a method in which all processes occur. 
 
 ```java
 public void start() throws IOException, NoSuchAlgorithmException, SftpException, JSchException {}
@@ -79,7 +80,31 @@ for(Path x : absoluteFile){
     hashTable.put(hashOf(x), String.valueOf(localPath.relativize(x)));
 }
 ```
-Subsequently, `parser()` is called.
+Subsequently, the `parser()` is called.
 
+```java
+public void parser() throws IOException {}
+```
+
+Several `ObjectNode` is created for putting the data into a JSON file:
+
+```java
+ObjectNode files = json.createObjectNode();
+ObjectNode folders = json.createObjectNode();
+ObjectNode translated = json.createObjectNode();
+ObjectNode ignoreList = json.createObjectNode();
+```
+
+*    `files`: This variable holds the Map (named `hashTable`) which stores file hashes mapped to their relative paths.
+
+*    `folders`: This variable contains relative paths, each associated with its type ('D' for directory or 'F' for file).
+
+*   `translated` - A data structure (node) similar in structure to `files`. However, because URLs have restrictions on allowed characters (e.g., spaces), the relative paths stored as keys in this node are percent-encoded to be URL-safe.
+
+*   `ignoreList` - An `ObjectNode` representation derived from the `ignoreItemList` map.
+    *   **Key**: The relative path (String) of an item to be ignored.
+    *   **Value**: The type of the ignored item (String: 'D' for directory, 'F' for file).
+
+*   **Final Output Generation** - Ultimately, the data from various nodes (including `translated`, `ignoreList`, `files`, and `folders`) are merged into a final `ObjectNode`. This merged node is then serialized and written to the checksum JSON file.
 
 
