@@ -107,4 +107,4 @@ ObjectNode ignoreList = json.createObjectNode();
 
 *   **Final Output Generation** - Ultimately, the data from various nodes (including `translated`, `ignoreList`, `files`, and `folders`) are merged into a final `ObjectNode`. This merged node is then serialized and written to the checksum JSON file.
 
-
+After that, the `upload()` 
