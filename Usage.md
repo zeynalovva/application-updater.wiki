@@ -60,7 +60,7 @@ Client SFTPClient = new Client(localPathField.getText(), fileNameField.getText()
 ### Methods and attributes
 
 
-`start()` - is a method in which all processes occur. 
+#### Start
 
 ```java
 public void start() throws IOException, NoSuchAlgorithmException, SftpException, JSchException {}
@@ -80,7 +80,8 @@ for(Path x : absoluteFile){
     hashTable.put(hashOf(x), String.valueOf(localPath.relativize(x)));
 }
 ```
-Subsequently, the `parser()` is called.
+
+#### Parser
 
 ```java
 public void parser() throws IOException {}
@@ -107,4 +108,8 @@ ObjectNode ignoreList = json.createObjectNode();
 
 *   **Final Output Generation** - Ultimately, the data from various nodes (including `translated`, `ignoreList`, `files`, and `folders`) are merged into a final `ObjectNode`. This merged node is then serialized and written to the checksum JSON file.
 
-After that, the `upload()` 
+#### Uploader
+
+```java
+Uploader uploader = new Uploader(ipAddress, port, username, password, remotePath);
+```
