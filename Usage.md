@@ -19,7 +19,9 @@ As the library includes 2 seperate parts - the one that is used by the publisher
 
 ### Client
 
-![](https://github.com/zeynalovva/application-updater/blob/master/resources/client_class.svg)
+![]()
+<img src="https://github.com/zeynalovva/application-updater/blob/master/resources/client_class.svg" width="600" height="600" alt="SVG Image">
+
 
 ### Constructor
 
@@ -187,5 +189,5 @@ Encodes the path into percent encoding.
 
 ### Uploader
 
-
+![](https://github.com/zeynalovva/application-updater/blob/master/resources/uploader_class.svg)
 
