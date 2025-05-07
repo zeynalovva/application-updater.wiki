@@ -23,7 +23,7 @@ As the library includes 2 seperate parts - the one that is used by the publisher
 <img src="https://github.com/zeynalovva/application-updater/blob/master/resources/client_class.svg" width="600" height="600" alt="SVG Image">
 
 
-### Constructor
+### Instantiate
 
 ```java
 Client SFTPClient = new Client(localPathField.getText(), fileNameField.getText(), remotePathField.getText(),
@@ -191,3 +191,55 @@ Encodes the path into percent encoding.
 
 ![](https://github.com/zeynalovva/application-updater/blob/master/resources/uploader_class.svg)
 
+### Instantiate
+
+```java
+Uploader uploader = new Uploader(ipAddress, port, username, password, remotePath);
+```
+
+### Configuration Fields
+
+*   `ipAddress` - The IPv4 address or hostname of the SFTP server (e.g., `192.168.1.100` or `sftp.example.com`).
+
+*   `port` - The port number on which the SFTP server is listening. The default port for SFTP is typically `22`.
+
+*   `username` - The username required for authentication with the SFTP server.
+
+*   `password` - The password associated with the provided `username` for SFTP authentication.
+
+*   `remotePath` - The absolute path on the SFTP server that will serve as the base directory for file and folder operations (e.g., `/uploads/`, `data/files/`). Ensure this path exists and the specified user has the necessary permissions.
+
+### Methods and attributes
+
+#### openConnection
+
+```java
+public void openConnection() throws JSchException {}
+```
+
+This method establishes an SFTP tunnel using the provided connection properties (e.g., host, port, username, password).
+
+#### uploadFile
+
+```java
+public void uploadFile(String localFile, String remoteFile) throws SftpException {}
+```
+
+The method uploads the file located in `localFile` to `remoteFile`.
+
+#### createFolder
+
+```java
+public boolean createFolder(String directoryPath) throws SftpException {}
+```
+
+This method creates directories on the remote server and handles instances where they already exist without error.
+
+
+#### close
+
+```java
+public void close(){}
+```
+
+Closes the established connection.
