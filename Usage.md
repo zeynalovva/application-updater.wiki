@@ -19,9 +19,6 @@ As the library includes 2 seperate parts - the one that is used by the publisher
 
 ### Client
 
-![]()
-<img src="https://github.com/zeynalovva/application-updater/blob/master/resources/client_class.svg" width="600" height="600" alt="SVG Image">
-
 
 ### Instantiate
 
